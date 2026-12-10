@@ -1,0 +1,247 @@
+---
+// src/pages/isef-resources.astro
+
+const resourceSections = [
+  {
+    id: "rules",
+    badge: "STAGE 01 · 合规红线",
+    title: "一、 规则与申报表格审查（Rulebook & Forms）",
+    subtitle: "决定参赛资格的生命线：所有涉伦理/生物/化学课题必须在实验开始前完成签字审批",
+    icon: "shield-check",
+    items: [
+      {
+        name: "ISEF International Rules and Guidelines",
+        cnName: "国际规则与参赛指南（总纲）",
+        url: "https://www.societyforscience.org/isef/international-rules/",
+        tag: "必读红线",
+        tagColor: "text-rose-700 bg-rose-50 border-rose-200",
+        note: "所有参赛项目的最高行为准则。凡涉及人体受试者、脊椎动物、潜在危险生物制剂（PHBA）或危险化学品，必须在实验开始前通过 SRC/IRB 审查，否则直接取消晋级资格。"
+      },
+      {
+        name: "All ISEF Forms",
+        cnName: "全套官方申报表格下载库",
+        url: "https://www.societyforscience.org/isef/forms/",
+        tag: "签字时序严格",
+        tagColor: "text-amber-700 bg-amber-50 border-amber-200",
+        note: "包含 Form 1（成人担保清单）、Form 1A（研究计划）、Form 1B（审批表）及高风险课题附加表（Form 2–7）。导师提醒：所有前置审批表签字日期必须严格早于数据采集与实验开始日期。"
+      },
+      {
+        name: "ISEF Rules Wizard",
+        cnName: "官方规则向导自测工具",
+        url: "https://ruleswizard.societyforscience.org/",
+        tag: "开题前必测",
+        tagColor: "text-emerald-700 bg-emerald-50 border-emerald-200",
+        note: "强烈建议在正式动手实验前花 3 分钟走一遍该官方交互问卷，系统会根据你的研究对象与操作材料自动生成精确的所需申报表格清单。"
+      }
+    ]
+  },
+  {
+    id: "categories",
+    badge: "STAGE 02 · 定位与评分",
+    title: "二、 学科赛道划分与评审标准（Categories & Judging）",
+    subtitle: "找准交叉学科的最佳投递赛道，对照评委打分权重反向打磨研究闭环",
+    icon: "scale",
+    items: [
+      {
+        name: "ISEF Categories and Subcategories",
+        cnName: "22 个官方学科赛道及细分方向",
+        url: "https://www.societyforscience.org/isef/categories-and-subcategories/",
+        tag: "赛道定位",
+        tagColor: "text-indigo-700 bg-indigo-50 border-indigo-200",
+        note: "查看 22 个大类及子方向的官方定义。交叉学科项目（如 AI + 医疗影像/生物信息）需在此仔细权衡，决定归入算法工程侧（ROBO / SOFT）还是生命医学侧（BMED / CBIO）。"
+      },
+      {
+        name: "Judging Criteria for Science and Engineering",
+        cnName: "科学与工程类官方评分细则",
+        url: "https://www.societyforscience.org/isef/judging/criteria/",
+        tag: "核心得分点",
+        tagColor: "text-indigo-700 bg-indigo-50 border-indigo-200",
+        note: "官方明确区分「科学研究类」与「工程设计类」两套评审标尺：研究问题（10%）、设计方法（15%）、执行（20%）、创造力（20%）、展板展示与面试答辩（35%）。"
+      },
+      {
+        name: "Display & Safety Regulations",
+        cnName: "决赛展板制作与现场安全规范",
+        url: "https://www.societyforscience.org/isef/international-rules/display-and-safety-regulations/",
+        tag: "布展合规",
+        tagColor: "text-amber-700 bg-amber-50 border-amber-200",
+        note: "入围决赛前的布展检查清单，严格规定了展板物理尺寸上限、致谢范围、图片来源版权标注格式以及严禁带入展位的实物与危险品清单。"
+      }
+    ]
+  },
+  {
+    id: "archives",
+    badge: "STAGE 03 · 查重与对标",
+    title: "三、 历届项目摘要库与前沿档案（Project Archives）",
+    subtitle: "开题前用官方摘要库检索前人工作边界，避免重复造轮子与伪创新",
+    icon: "database",
+    items: [
+      {
+        name: "ISEF Projects Database",
+        cnName: "官方历届总决赛项目摘要数据库",
+        url: "https://abstracts.societyforscience.org/",
+        tag: "查重神器",
+        tagColor: "text-sky-700 bg-sky-50 border-sky-200",
+        note: "支持按年份、学科赛道、国家地区及关键词检索过往入围与获奖项目摘要。开题前务必在此核查同类选题已做到何种深度，寻找真实改进缺口。"
+      },
+      {
+        name: "Regeneron ISEF Official Portal",
+        cnName: "Regeneron ISEF 官方总站与赛事动态",
+        url: "https://www.societyforscience.org/isef/",
+        tag: "最新动态",
+        tagColor: "text-slate-700 bg-slate-100 border-slate-300",
+        note: "获取最新赛季（2026–2027）的官方日程安排、历届大奖（Grand Awards）与特别奖（Special Awards）获奖名单及官方新闻发布。"
+      }
+    ]
+  },
+  {
+    id: "fairs",
+    badge: "STAGE 04 · 晋级路径",
+    title: "四、 全球附属赛事与晋级通道（Affiliated Fairs）",
+    subtitle: "ISEF 不接受个人直接报名，必须通过所在地区官方认证的附属赛逐级晋级",
+    icon: "map-pin",
+    items: [
+      {
+        name: "Find a Fair — Society for Science",
+        cnName: "全球官方认证附属赛事查询系统",
+        url: "https://findafair.societyforscience.org/",
+        tag: "晋级通道",
+        tagColor: "text-emerald-700 bg-emerald-50 border-emerald-200",
+        note: "按国家、地区或州省检索获 Society for Science 官方授权的附属选拔赛（含各地区科学工程博览会及国际学校关联赛区），核实报名资质与截止时间。"
+      }
+    ]
+  }
+];
+---
+
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISEF 官方资源与规则导航 - 鹏宇科研工作室</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gradient-to-b from-sky-50/80 via-slate-50 to-white text-slate-800 min-h-screen flex flex-col">
+
+    <!-- 顶部导航栏 -->
+    <header class="border-b border-slate-200/80 bg-white/90 backdrop-blur sticky top-0 z-40 px-4 sm:px-6 py-4 flex justify-between items-center gap-3 shadow-xs">
+        <div class="flex items-center space-x-3 min-w-0">
+            <div class="bg-indigo-600 p-2 rounded-xl text-white shrink-0 shadow-xs">
+                <i data-lucide="book-open-check" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+            </div>
+            <div class="truncate">
+                <h1 class="font-bold text-base sm:text-lg tracking-wide text-slate-900 truncate">ISEF 官方资源与规则导航</h1>
+                <p class="text-xs text-slate-500 hidden sm:block">Society for Science 权威入口聚合 · 附导师合规与备赛避坑导读</p>
+            </div>
+        </div>
+        <div class="flex items-center space-x-2.5 sm:space-x-3 shrink-0">
+            <a href="/problem-finder/" class="hidden md:inline-flex items-center space-x-1 text-xs bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 px-3 py-2 rounded-lg border border-slate-200 hover:border-indigo-200 transition">
+                <i data-lucide="compass" class="w-3.5 h-3.5 text-indigo-600"></i>
+                <span>选题罗盘</span>
+            </a>
+            <a href="/isef-simulator/" class="hidden sm:inline-flex items-center space-x-1 text-xs bg-indigo-50 hover:bg-indigo-100 text-indigo-700 px-3 py-2 rounded-lg border border-indigo-200 transition">
+                <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+                <span>答辩模拟器</span>
+            </a>
+            <a href="/" class="text-xs text-slate-600 hover:text-indigo-600 font-medium transition whitespace-nowrap px-2 py-1.5">返回博客首页</a>
+        </div>
+    </header>
+
+    <!-- 主体区域 -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 space-y-7">
+
+        <!-- 导师高危红线提醒横幅 -->
+        <section class="bg-amber-50 border border-amber-200 rounded-2xl p-5 flex items-start space-x-3.5 shadow-xs">
+            <div class="bg-amber-100 p-2.5 rounded-xl text-amber-700 shrink-0 mt-0.5">
+                <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+            </div>
+            <div class="space-y-1 text-xs sm:text-sm leading-relaxed">
+                <h2 class="font-semibold text-amber-950">鹏宇导师合规提醒：先查规则再动手，切忌“先做实验后补表”</h2>
+                <p class="text-amber-900/85 text-xs leading-relaxed">
+                    往年大量高水平课题在审核环节折戟，并非学术深度不够，而是触犯了 <strong class="font-semibold text-amber-950">Form 1B / IRB / SRC 审批日期晚于实验开始日期</strong> 的硬性红线。建议在确定选题方向后，第一时间使用下方 <strong class="font-semibold text-amber-950">Rules Wizard</strong> 自测所需表单，并在 <strong class="font-semibold text-amber-950">Projects Database</strong> 中完成查重检索。
+                </p>
+            </div>
+        </section>
+
+        <!-- 四大官方资源模块 -->
+        {resourceSections.map((section) => (
+            <section id={section.id} class="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-xs space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+                    <div>
+                        <div class="inline-block text-[11px] font-mono font-medium text-indigo-700 bg-indigo-50 border border-indigo-100 px-2.5 py-0.5 rounded-md mb-1.5">{section.badge}</div>
+                        <h2 class="font-bold text-base sm:text-lg text-slate-900 flex items-center space-x-2">
+                            <i data-lucide={section.icon} class="w-5 h-5 text-indigo-600 shrink-0"></i>
+                            <span>{section.title}</span>
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-1">{section.subtitle}</p>
+                    </div>
+                </div>
+
+                <div class={`grid grid-cols-1 ${section.items.length >= 3 ? 'md:grid-cols-3' : section.items.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-1'} gap-4`}>
+                    {section.items.map((item) => (
+                        <a
+                            href={item.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="group bg-slate-50/80 hover:bg-indigo-50/40 border border-slate-200/90 hover:border-indigo-300 rounded-xl p-5 transition flex flex-col justify-between space-y-4 shadow-2xs"
+                        >
+                            <div class="space-y-2.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class={`text-[10px] font-semibold px-2.5 py-0.5 rounded-full border ${item.tagColor}`}>
+                                        {item.tag}
+                                    </span>
+                                    <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-indigo-600 transition shrink-0"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-sm text-slate-900 group-hover:text-indigo-700 transition">
+                                        {item.name}
+                                    </h3>
+                                    <div class="text-xs text-indigo-600 font-medium mt-0.5">{item.cnName}</div>
+                                </div>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    {item.note}
+                                </p>
+                            </div>
+                            <div class="pt-3 border-t border-slate-200/70 flex items-center justify-between text-[11px] text-slate-500 group-hover:text-slate-700 transition">
+                                <span class="truncate font-mono">{item.url.replace('https://', '')}</span>
+                                <span class="shrink-0 ml-2 text-indigo-600 font-semibold">前往官网 →</span>
+                            </div>
+                        </a>
+                    ))}
+                </div>
+            </section>
+        ))}
+
+        <!-- 底部站内备赛闭环引导 -->
+        <section class="bg-gradient-to-r from-indigo-50 via-sky-50 to-white border border-indigo-200/80 rounded-2xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-xs">
+            <div class="space-y-1">
+                <h3 class="font-bold text-base text-slate-900">看完官方规则，下一步如何推进你的课题？</h3>
+                <p class="text-xs text-slate-600">
+                    先用「选题罗盘」收敛真问题与变量闭环，完成实验后再进「ISEF 答辩模拟修罗场」接受三轮评委高压质询。
+                </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 shrink-0">
+                <a href="/problem-finder/" class="bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 px-4 py-2.5 rounded-xl text-xs font-semibold transition flex items-center space-x-1.5 shadow-2xs">
+                    <i data-lucide="compass" class="w-4 h-4 text-indigo-600"></i>
+                    <span>第一步：进入选题罗盘</span>
+                </a>
+                <a href="/isef-simulator/" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2.5 rounded-xl text-xs font-semibold transition shadow-sm flex items-center space-x-1.5">
+                    <i data-lucide="cpu" class="w-4 h-4"></i>
+                    <span>第二步：开启模拟答辩</span>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

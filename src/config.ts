@@ -45,6 +45,16 @@ export const navBarConfig: NavBarConfig = {
 		LinkPreset.Archive,
 		LinkPreset.About,
 		{
+            name: "发现问题", // 导航栏显示的名称
+            url: "/problem-finder/", // 对应你在 src/pages/ 下建的文件名（不加 .astro）
+            external: false, // 内部链接，设为 false
+        },
+		{
+            name: "ISEF资源", // 导航栏显示的名称
+            url: "/isef-resources/", // 对应你在 src/pages/ 下建的文件名（不加 .astro）
+            external: false, // 内部链接，设为 false
+        },
+		{
             name: "答辩模拟", // 导航栏显示的名称
             url: "/isef-simulator/", // 对应你在 src/pages/ 下建的文件名（不加 .astro）
             external: false, // 内部链接，设为 false
