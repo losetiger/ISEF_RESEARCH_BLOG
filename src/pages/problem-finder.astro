@@ -1,281 +1,311 @@
 ---
-// src/pages/problem-finder.astro
+import { Icon } from "astro-icon/components";
+import MainGridLayout from "../layouts/MainGridLayout.astro";
 ---
 
-<html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>科研问题发现与选题罗盘 - 鹏宇科研工作室</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-        body { font-family: 'Inter', sans-serif; }
-    </style>
-</head>
-<body class="bg-gradient-to-b from-sky-50/80 via-slate-50 to-white text-slate-800 min-h-screen flex flex-col">
+<MainGridLayout
+	title="科研问题发现与选题罗盘"
+	description="从真实痛点与文献缝隙出发，帮你找到“值得做、也做得完”的真问题"
+>
+	<div class="space-y-6 text-slate-800">
+		<!-- 页面标题区 -->
+		<section class="card-base rounded-[var(--radius-large)] p-6 sm:p-7 bg-gradient-to-br from-sky-50/90 via-white to-indigo-50/60 border border-slate-200/80">
+			<div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+				<div class="flex items-start sm:items-center gap-3.5">
+					<div class="bg-indigo-600 p-2.5 rounded-xl text-white shrink-0 shadow-xs">
+						<Icon name="material-symbols:explore-outline-rounded" class="w-6 h-6" />
+					</div>
+					<div>
+						<h1 class="font-bold text-xl sm:text-2xl tracking-tight text-slate-900">
+							科研问题发现与选题罗盘
+						</h1>
+						<p class="text-xs sm:text-sm text-slate-600 mt-1">
+							从真实痛点与文献缝隙出发，帮你找到“值得做、也做得完”的真问题
+						</p>
+					</div>
+				</div>
 
-    <!-- 顶部导航栏 -->
-    <header class="border-b border-slate-200/80 bg-white/90 backdrop-blur sticky top-0 z-40 px-4 sm:px-6 py-4 flex justify-between items-center gap-3 shadow-xs">
-        <div class="flex items-center space-x-3 min-w-0">
-            <div class="bg-indigo-600 p-2 rounded-xl text-white shrink-0 shadow-xs">
-                <i data-lucide="compass" class="w-5 h-5 sm:w-6 sm:h-6"></i>
-            </div>
-            <div class="truncate">
-                <h1 class="font-bold text-base sm:text-lg tracking-wide text-slate-900 truncate">科研问题发现与选题罗盘</h1>
-                <p class="text-xs text-slate-500 hidden sm:block">从真实痛点与文献缝隙出发，帮你找到“值得做、也做得完”的真问题</p>
-            </div>
-        </div>
-        <div class="flex items-center space-x-2.5 sm:space-x-3 shrink-0">
-            <a href="/isef-resources/" class="hidden md:inline-flex items-center space-x-1 text-xs bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 px-3 py-2 rounded-lg border border-slate-200 hover:border-indigo-200 transition whitespace-nowrap">
-                <i data-lucide="book-open-check" class="w-3.5 h-3.5 text-indigo-600"></i>
-                <span>ISEF 官方规则</span>
-            </a>
-            <a href="/isef-simulator/" class="hidden sm:inline-flex items-center space-x-1 text-xs bg-indigo-50 hover:bg-indigo-100 text-indigo-700 px-3 py-2 rounded-lg border border-indigo-200 transition whitespace-nowrap">
-                <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
-                <span>去答辩模拟器</span>
-            </a>
-            <a href="/" class="text-xs text-slate-600 hover:text-indigo-600 font-medium transition whitespace-nowrap px-2 py-1.5">返回博客首页</a>
-        </div>
-    </header>
+				<div class="flex flex-wrap items-center gap-2.5 shrink-0">
+					<a
+						href="/isef-resources/"
+						class="inline-flex items-center gap-1.5 text-xs bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 px-3 py-2 rounded-lg border border-slate-200 hover:border-indigo-200 transition whitespace-nowrap"
+					>
+						<Icon name="material-symbols:menu-book-outline-rounded" class="w-4 h-4 text-indigo-600" />
+						<span>ISEF 官方规则</span>
+					</a>
+					<a
+						href="/isef-simulator/"
+						class="inline-flex items-center gap-1.5 text-xs bg-indigo-50 hover:bg-indigo-100 text-indigo-700 px-3 py-2 rounded-lg border border-indigo-200 transition whitespace-nowrap"
+					>
+						<Icon name="material-symbols:forum-outline-rounded" class="w-4 h-4" />
+						<span>去答辩模拟器</span>
+					</a>
+				</div>
+			</div>
+		</section>
 
-    <!-- 主体区域 -->
-    <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 space-y-7">
+		<!-- 一、发现问题的方法 -->
+		<section class="card-base rounded-[var(--radius-large)] p-6 bg-white/95 border border-slate-200/80 space-y-5">
+			<div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
+				<h2 class="font-bold text-base flex items-center gap-2 text-slate-900">
+					<Icon name="material-symbols:lightbulb-outline-rounded" class="w-5 h-5 text-indigo-600" />
+					<span>1. 发现真问题的 4 种方法</span>
+				</h2>
+				<span class="text-[11px] font-semibold bg-indigo-50 text-indigo-700 px-2.5 py-0.5 rounded-full border border-indigo-200">
+					先定问题，再选工具
+				</span>
+			</div>
 
-        <!-- 一、发现问题的方法 -->
-        <section class="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-xs space-y-5">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3.5">
-                <h2 class="font-bold text-base flex items-center space-x-2 text-slate-900">
-                    <i data-lucide="lightbulb" class="w-4 h-4 text-indigo-600"></i>
-                    <span>1. 发现真问题的 4 种方法</span>
-                </h2>
-                <span class="text-[10px] font-semibold bg-indigo-50 text-indigo-700 px-2.5 py-0.5 rounded-full border border-indigo-200">先定问题，再选工具</span>
-            </div>
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+				<div class="bg-slate-50/80 border border-slate-200/90 rounded-xl p-4 space-y-2">
+					<div class="text-xs font-mono font-medium text-indigo-600">METHOD 01 · 痛点逆向拆解</div>
+					<h3 class="font-bold text-sm text-slate-900">从真实卡点与失效边界切入</h3>
+					<p class="text-xs text-slate-600 leading-relaxed">
+						别先定“要用什么酷炫模型/技术”，先看日常学习、生活或实验里哪里卡顿、成本高、现有方法在什么情况下会失效。
+					</p>
+				</div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="bg-slate-50/80 border border-slate-200/90 rounded-xl p-4 space-y-2 shadow-2xs">
-                    <div class="text-xs font-mono font-medium text-indigo-600">METHOD 01 · 痛点逆向拆解</div>
-                    <h3 class="font-bold text-sm text-slate-900">从真实卡点与失效边界切入</h3>
-                    <p class="text-xs text-slate-600 leading-relaxed">
-                        别先定“要用什么酷炫模型/技术”，先看日常学习、生活或实验里哪里卡顿、成本高、现有方法在什么情况下会失效。
-                    </p>
-                </div>
+				<div class="bg-slate-50/80 border border-slate-200/90 rounded-xl p-4 space-y-2">
+					<div class="text-xs font-mono font-medium text-indigo-600">METHOD 02 · 文献局限找缺口</div>
+					<h3 class="font-bold text-sm text-slate-900">盯着论文里的 Limitations 与未来工作</h3>
+					<p class="text-xs text-slate-600 leading-relaxed">
+						看近几年相关论文时，重点记下样本局限、场景限制或可解释性短板，把“别人没做透或没测过的边界”变成你的切入点。
+					</p>
+				</div>
 
-                <div class="bg-slate-50/80 border border-slate-200/90 rounded-xl p-4 space-y-2 shadow-2xs">
-                    <div class="text-xs font-mono font-medium text-indigo-600">METHOD 02 · 文献局限找缺口</div>
-                    <h3 class="font-bold text-sm text-slate-900">盯着论文里的 Limitations 与未来工作</h3>
-                    <p class="text-xs text-slate-600 leading-relaxed">
-                        看近几年相关论文时，重点记下样本局限、场景限制或可解释性短板，把“别人没做透或没测过的边界”变成你的切入点。
-                    </p>
-                </div>
+				<div class="bg-slate-50/80 border border-slate-200/90 rounded-xl p-4 space-y-2">
+					<div class="text-xs font-mono font-medium text-indigo-600">METHOD 03 · 跨场景迁移</div>
+					<h3 class="font-bold text-sm text-slate-900">把成熟方法用到新场景并验证代价</h3>
+					<p class="text-xs text-slate-600 leading-relaxed">
+						把已有信号分析、图像分割或评估思路迁移到新的具体对象上，重点对比效果提升、算力开销与局限性。
+					</p>
+				</div>
 
-                <div class="bg-slate-50/80 border border-slate-200/90 rounded-xl p-4 space-y-2 shadow-2xs">
-                    <div class="text-xs font-mono font-medium text-indigo-600">METHOD 03 · 跨场景迁移</div>
-                    <h3 class="font-bold text-sm text-slate-900">把成熟方法用到新场景并验证代价</h3>
-                    <p class="text-xs text-slate-600 leading-relaxed">
-                        把已有信号分析、图像分割或评估思路迁移到新的具体对象上，重点对比效果提升、算力开销与局限性。
-                    </p>
-                </div>
+				<div class="bg-slate-50/80 border border-slate-200/90 rounded-xl p-4 space-y-2">
+					<div class="text-xs font-mono font-medium text-indigo-600">METHOD 04 · 问题收窄漏斗</div>
+					<h3 class="font-bold text-sm text-slate-900">把“大词”压成“可验证的小闭环”</h3>
+					<p class="text-xs text-slate-600 leading-relaxed">
+						把“AI + 医疗/环保/教育”收窄到具体人群、明确输入输出和可对比指标，确保在现有时间和条件下能做完、能讲清。
+					</p>
+				</div>
+			</div>
+		</section>
 
-                <div class="bg-slate-50/80 border border-slate-200/90 rounded-xl p-4 space-y-2 shadow-2xs">
-                    <div class="text-xs font-mono font-medium text-indigo-600">METHOD 04 · 问题收窄漏斗</div>
-                    <h3 class="font-bold text-sm text-slate-900">把“大词”压成“可验证的小闭环”</h3>
-                    <p class="text-xs text-slate-600 leading-relaxed">
-                        把“AI + 医疗/环保/教育”收窄到具体人群、明确输入输出和可对比指标，确保在现有时间和条件下能做完、能讲清。
-                    </p>
-                </div>
-            </div>
-        </section>
+		<!-- 二、交互式问卷 + 有用的网站 -->
+		<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+			<!-- 左侧 2 列：选题探索问卷 -->
+			<section class="lg:col-span-2 card-base rounded-[var(--radius-large)] p-6 bg-white/95 border border-slate-200/80 space-y-5">
+				<div class="flex items-center justify-between border-b border-slate-100 pb-3.5">
+					<h2 class="font-bold text-base flex items-center gap-2 text-slate-900">
+						<Icon name="material-symbols:fact-check-outline-rounded" class="w-5 h-5 text-indigo-600" />
+						<span>2. 选题方向与可行性自测问卷</span>
+					</h2>
+					<span class="text-xs text-slate-500">填写后生成切入建议</span>
+				</div>
 
-        <!-- 二、交互式问卷 + 有用的网站 -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+				<form id="finder-form" class="space-y-4 text-sm">
+					<div>
+						<label class="block text-xs font-semibold text-slate-700 mb-2">1. 你最感兴趣的研究方向</label>
+						<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+							<label class="flex items-center gap-2 bg-slate-50 hover:bg-indigo-50/50 border border-slate-200 rounded-xl p-3 cursor-pointer transition text-slate-700">
+								<input type="radio" name="field" value="health" checked class="accent-indigo-600" />
+								<span>生命健康 / 生物医学 / 生理信号</span>
+							</label>
+							<label class="flex items-center gap-2 bg-slate-50 hover:bg-indigo-50/50 border border-slate-200 rounded-xl p-3 cursor-pointer transition text-slate-700">
+								<input type="radio" name="field" value="ai" class="accent-indigo-600" />
+								<span>人工智能 / 数据分析 / 可解释与安全</span>
+							</label>
+							<label class="flex items-center gap-2 bg-slate-50 hover:bg-indigo-50/50 border border-slate-200 rounded-xl p-3 cursor-pointer transition text-slate-700">
+								<input type="radio" name="field" value="eng" class="accent-indigo-600" />
+								<span>工程开发 / 嵌入式硬件 / 传感器交互</span>
+							</label>
+							<label class="flex items-center gap-2 bg-slate-50 hover:bg-indigo-50/50 border border-slate-200 rounded-xl p-3 cursor-pointer transition text-slate-700">
+								<input type="radio" name="field" value="env" class="accent-indigo-600" />
+								<span>环境生态 / 能源材料 / 行为与社会观察</span>
+							</label>
+						</div>
+					</div>
 
-            <!-- 左侧 2 列：选题探索问卷 -->
-            <section class="lg:col-span-2 bg-white border border-slate-200/90 rounded-2xl p-6 shadow-xs space-y-5">
-                <div class="flex items-center justify-between border-b border-slate-100 pb-3.5">
-                    <h2 class="font-bold text-base flex items-center space-x-2 text-slate-900">
-                        <i data-lucide="clipboard-check" class="w-4 h-4 text-indigo-600"></i>
-                        <span>2. 选题方向与可行性自测问卷</span>
-                    </h2>
-                    <span class="text-xs text-slate-500">填写后生成切入建议</span>
-                </div>
+					<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+						<div>
+							<label for="q-origin" class="block text-xs font-semibold text-slate-700 mb-1">2. 你现在的灵感来源</label>
+							<select id="q-origin" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-xs text-slate-800 focus:outline-none focus:border-indigo-500 focus:bg-white">
+								<option value="life">生活/学习/身边观察到的具体痛点</option>
+								<option value="paper">读论文或看往届项目时发现的不足</option>
+								<option value="exp">实验现象、数据异常或设备测试问题</option>
+								<option value="idea">只有一个模糊想法，还没想好具体问题</option>
+							</select>
+						</div>
 
-                <form id="finder-form" class="space-y-4 text-sm">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-2">1. 你最感兴趣的研究方向</label>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-                            <label class="flex items-center space-x-2 bg-slate-50 hover:bg-indigo-50/50 border border-slate-200 rounded-xl p-3 cursor-pointer transition text-slate-700">
-                                <input type="radio" name="field" value="health" checked class="accent-indigo-600">
-                                <span>生命健康 / 生物医学 / 生理信号</span>
-                            </label>
-                            <label class="flex items-center space-x-2 bg-slate-50 hover:bg-indigo-50/50 border border-slate-200 rounded-xl p-3 cursor-pointer transition text-slate-700">
-                                <input type="radio" name="field" value="ai" class="accent-indigo-600">
-                                <span>人工智能 / 数据分析 / 可解释与安全</span>
-                            </label>
-                            <label class="flex items-center space-x-2 bg-slate-50 hover:bg-indigo-50/50 border border-slate-200 rounded-xl p-3 cursor-pointer transition text-slate-700">
-                                <input type="radio" name="field" value="eng" class="accent-indigo-600">
-                                <span>工程开发 / 嵌入式硬件 / 传感器交互</span>
-                            </label>
-                            <label class="flex items-center space-x-2 bg-slate-50 hover:bg-indigo-50/50 border border-slate-200 rounded-xl p-3 cursor-pointer transition text-slate-700">
-                                <input type="radio" name="field" value="env" class="accent-indigo-600">
-                                <span>环境生态 / 能源材料 / 行为与社会观察</span>
-                            </label>
-                        </div>
-                    </div>
+						<div>
+							<label for="q-cycle" class="block text-xs font-semibold text-slate-700 mb-1">3. 大致可用推进周期</label>
+							<select id="q-cycle" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-xs text-slate-800 focus:outline-none focus:border-indigo-500 focus:bg-white">
+								<option value="1-2m">1—2 个月（适合聚焦的小闭环/原型）</option>
+								<option value="3-6m" selected>3—6 个月（适合完整查文献、实验与报告）</option>
+								<option value="6m+">6 个月以上（适合多轮迭代与深度对比）</option>
+							</select>
+						</div>
+					</div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label for="q-origin" class="block text-xs font-semibold text-slate-700 mb-1">2. 你现在的灵感来源</label>
-                            <select id="q-origin" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-xs text-slate-800 focus:outline-none focus:border-indigo-500 focus:bg-white">
-                                <option value="life">生活/学习/身边观察到的具体痛点</option>
-                                <option value="paper">读论文或看往届项目时发现的不足</option>
-                                <option value="exp">实验现象、数据异常或设备测试问题</option>
-                                <option value="idea">只有一个模糊想法，还没想好具体问题</option>
-                            </select>
-                        </div>
+					<div>
+						<label for="q-topic" class="block text-xs font-semibold text-slate-700 mb-1">4. 你目前想关注的场景或对象（可简写）</label>
+						<input
+							type="text"
+							id="q-topic"
+							placeholder="例如：青少年用眼疲劳、低算力边缘检测、校园垃圾分类..."
+							class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:bg-white"
+						/>
+					</div>
 
-                        <div>
-                            <label for="q-cycle" class="block text-xs font-semibold text-slate-700 mb-1">3. 大致可用推进周期</label>
-                            <select id="q-cycle" class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-xs text-slate-800 focus:outline-none focus:border-indigo-500 focus:bg-white">
-                                <option value="1-2m">1—2 个月（适合聚焦的小闭环/原型）</option>
-                                <option value="3-6m" selected>3—6 个月（适合完整查文献、实验与报告）</option>
-                                <option value="6m+">6 个月以上（适合多轮迭代与深度对比）</option>
-                            </select>
-                        </div>
-                    </div>
+					<div class="flex flex-wrap items-center gap-3 pt-1">
+						<button
+							type="submit"
+							class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-4 py-2.5 rounded-xl text-xs transition shadow-sm flex items-center gap-1.5 cursor-pointer"
+						>
+							<Icon name="material-symbols:auto-awesome-rounded" class="w-4 h-4" />
+							<span>生成选题建议</span>
+						</button>
+						<button
+							type="button"
+							id="copy-btn"
+							class="bg-white hover:bg-slate-50 text-slate-700 font-medium px-4 py-2.5 rounded-xl text-xs border border-slate-300 transition cursor-pointer"
+						>
+							复制结果
+						</button>
+					</div>
+				</form>
 
-                    <div>
-                        <label for="q-topic" class="block text-xs font-semibold text-slate-700 mb-1">4. 你目前想关注的场景或对象（可简写）</label>
-                        <input type="text" id="q-topic" placeholder="例如：青少年用眼疲劳、低算力边缘检测、校园垃圾分类..." class="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:bg-white">
-                    </div>
+				<div id="result-panel" class="hidden bg-indigo-50/70 border border-indigo-200 rounded-xl p-4 text-xs text-slate-700 space-y-2 leading-relaxed">
+					<div id="result-heading" class="font-bold text-indigo-900 text-sm"></div>
+					<div id="result-content" class="space-y-1.5 text-slate-700"></div>
+				</div>
+			</section>
 
-                    <div class="flex flex-wrap items-center gap-3 pt-1">
-                        <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-4 py-2.5 rounded-xl text-xs transition shadow-sm flex items-center space-x-1.5 cursor-pointer">
-                            <i data-lucide="sparkles" class="w-4 h-4"></i>
-                            <span>生成选题建议</span>
-                        </button>
-                        <button type="button" id="copy-btn" class="bg-white hover:bg-slate-50 text-slate-700 font-medium px-4 py-2.5 rounded-xl text-xs border border-slate-300 transition cursor-pointer shadow-2xs">
-                            复制结果
-                        </button>
-                    </div>
-                </form>
+			<!-- 右侧 1 列：有用的网站 -->
+			<aside class="lg:col-span-1 card-base rounded-[var(--radius-large)] p-6 bg-white/95 border border-slate-200/80 space-y-4">
+				<div class="flex items-center justify-between border-b border-slate-100 pb-3.5">
+					<h2 class="font-bold text-base flex items-center gap-2 text-slate-900">
+						<Icon name="material-symbols:explore-outline-rounded" class="w-5 h-5 text-indigo-600" />
+						<span>3. 有用的检索网站</span>
+					</h2>
+				</div>
 
-                <div id="result-panel" class="hidden bg-indigo-50/70 border border-indigo-200 rounded-xl p-4 text-xs text-slate-700 space-y-2 leading-relaxed">
-                    <div id="result-heading" class="font-bold text-indigo-900 text-sm"></div>
-                    <div id="result-content" class="space-y-1.5 text-slate-700"></div>
-                </div>
-            </section>
+				<div class="space-y-3 text-xs">
+					<a href="https://abstracts.societyforscience.org/" target="_blank" rel="noopener noreferrer" class="group block bg-slate-50/80 hover:bg-indigo-50/40 border border-slate-200/90 hover:border-indigo-300 rounded-xl p-3.5 transition space-y-1">
+						<div class="font-bold text-slate-900 group-hover:text-indigo-700 transition">ISEF Projects Database ↗</div>
+						<p class="text-slate-600 leading-relaxed">历届 ISEF 项目摘要库，适合看真实参赛课题的切入颗粒度。</p>
+					</a>
 
-            <!-- 右侧 1 列：有用的网站 -->
-            <aside class="lg:col-span-1 bg-white border border-slate-200/90 rounded-2xl p-6 shadow-xs space-y-4">
-                <div class="flex items-center justify-between border-b border-slate-100 pb-3.5">
-                    <h2 class="font-bold text-base flex items-center space-x-2 text-slate-900">
-                        <i data-lucide="globe" class="w-4 h-4 text-indigo-600"></i>
-                        <span>3. 有用的检索网站</span>
-                    </h2>
-                </div>
+					<a href="https://www.sciencebuddies.org/" target="_blank" rel="noopener noreferrer" class="group block bg-slate-50/80 hover:bg-indigo-50/40 border border-slate-200/90 hover:border-indigo-300 rounded-xl p-3.5 transition space-y-1">
+						<div class="font-bold text-slate-900 group-hover:text-indigo-700 transition">Science Buddies ↗</div>
+						<p class="text-slate-600 leading-relaxed">经典科学项目与兴趣探索指南，适合梳理基础实验方向。</p>
+					</a>
 
-                <div class="space-y-3 text-xs">
-                    <a href="https://abstracts.societyforscience.org/" target="_blank" rel="noopener noreferrer" class="group block bg-slate-50/80 hover:bg-indigo-50/40 border border-slate-200/90 hover:border-indigo-300 rounded-xl p-3.5 transition space-y-1 shadow-2xs">
-                        <div class="font-bold text-slate-900 group-hover:text-indigo-700 transition">ISEF Projects Database ↗</div>
-                        <p class="text-slate-600 leading-relaxed">历届 ISEF 项目摘要库，适合看真实参赛课题的切入颗粒度。</p>
-                    </a>
+					<a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer" class="group block bg-slate-50/80 hover:bg-indigo-50/40 border border-slate-200/90 hover:border-indigo-300 rounded-xl p-3.5 transition space-y-1">
+						<div class="font-bold text-slate-900 group-hover:text-indigo-700 transition">Google Scholar ↗</div>
+						<p class="text-slate-600 leading-relaxed">查文献脉络、被引用情况与相关研究的首选工具。</p>
+					</a>
 
-                    <a href="https://www.sciencebuddies.org/" target="_blank" rel="noopener noreferrer" class="group block bg-slate-50/80 hover:bg-indigo-50/40 border border-slate-200/90 hover:border-indigo-300 rounded-xl p-3.5 transition space-y-1 shadow-2xs">
-                        <div class="font-bold text-slate-900 group-hover:text-indigo-700 transition">Science Buddies ↗</div>
-                        <p class="text-slate-600 leading-relaxed">经典科学项目与兴趣探索指南，适合梳理基础实验方向。</p>
-                    </a>
+					<a href="https://www.semanticscholar.org/" target="_blank" rel="noopener noreferrer" class="group block bg-slate-50/80 hover:bg-indigo-50/40 border border-slate-200/90 hover:border-indigo-300 rounded-xl p-3.5 transition space-y-1">
+						<div class="font-bold text-slate-900 group-hover:text-indigo-700 transition">Semantic Scholar ↗</div>
+						<p class="text-slate-600 leading-relaxed">适合快速浏览论文摘要、引文关系与相关工作线索。</p>
+					</a>
 
-                    <a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer" class="group block bg-slate-50/80 hover:bg-indigo-50/40 border border-slate-200/90 hover:border-indigo-300 rounded-xl p-3.5 transition space-y-1 shadow-2xs">
-                        <div class="font-bold text-slate-900 group-hover:text-indigo-700 transition">Google Scholar ↗</div>
-                        <p class="text-slate-600 leading-relaxed">查文献脉络、被引用情况与相关研究的首选工具。</p>
-                    </a>
+					<a href="https://pmc.ncbi.nlm.nih.gov/" target="_blank" rel="noopener noreferrer" class="group block bg-slate-50/80 hover:bg-indigo-50/40 border border-slate-200/90 hover:border-indigo-300 rounded-xl p-3.5 transition space-y-1">
+						<div class="font-bold text-slate-900 group-hover:text-indigo-700 transition">PubMed Central (PMC) ↗</div>
+						<p class="text-slate-600 leading-relaxed">生物医学与健康方向检索开放获取全文的重要入口。</p>
+					</a>
+				</div>
+			</aside>
+		</div>
+	</div>
 
-                    <a href="https://www.semanticscholar.org/" target="_blank" rel="noopener noreferrer" class="group block bg-slate-50/80 hover:bg-indigo-50/40 border border-slate-200/90 hover:border-indigo-300 rounded-xl p-3.5 transition space-y-1 shadow-2xs">
-                        <div class="font-bold text-slate-900 group-hover:text-indigo-700 transition">Semantic Scholar ↗</div>
-                        <p class="text-slate-600 leading-relaxed">适合快速浏览论文摘要、引文关系与相关工作线索。</p>
-                    </a>
+	<script is:inline>
+		(function () {
+			const fieldNames = {
+				health: "生命健康与生物医学",
+				ai: "人工智能与数据分析",
+				eng: "工程开发与嵌入式硬件",
+				env: "环境生态与社会观察"
+			};
 
-                    <a href="https://pmc.ncbi.nlm.nih.gov/" target="_blank" rel="noopener noreferrer" class="group block bg-slate-50/80 hover:bg-indigo-50/40 border border-slate-200/90 hover:border-indigo-300 rounded-xl p-3.5 transition space-y-1 shadow-2xs">
-                        <div class="font-bold text-slate-900 group-hover:text-indigo-700 transition">PubMed Central (PMC) ↗</div>
-                        <p class="text-slate-600 leading-relaxed">生物医学与健康方向检索开放获取全文的重要入口。</p>
-                    </a>
-                </div>
-            </aside>
+			const originTips = {
+				life: "先把你观察到的场景写清楚：谁在什么情况下遇到什么麻烦，现有做法为什么不够好？",
+				paper: "先挑 3—5 篇近年的相关论文，列出它们的实验条件或局限，看看哪一块还没被充分验证。",
+				exp: "把异常现象或测试误差记录下来，先搞清楚它是偶然误差、数据偏差还是方法本身的限制。",
+				idea: "先别急着定技术路线，把模糊想法拆成“具体对象 + 具体问题 + 怎么验证”三句话。"
+			};
 
-        </div>
-    </main>
+			const cycleTips = {
+				"1-2m": "时间偏短，建议做一个范围小、逻辑完整的最小可验证闭环，重点把对比和结论讲清楚。",
+				"3-6m": "时间适中，建议尽早定下明确问题和对照组，留出充足时间做数据整理、修改与复盘。",
+				"6m+": "时间较充裕，适合做多轮迭代（V1 到 V2）、消融/对照实验和更细致的误差分析。"
+			};
 
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            lucide.createIcons();
+			function initProblemFinder() {
+				const form = document.getElementById("finder-form");
+				const resultPanel = document.getElementById("result-panel");
+				const resultHeading = document.getElementById("result-heading");
+				const resultContent = document.getElementById("result-content");
+				const copyBtn = document.getElementById("copy-btn");
+				const originSelect = document.getElementById("q-origin");
+				const cycleSelect = document.getElementById("q-cycle");
+				const topicInput = document.getElementById("q-topic");
 
-            const form = document.getElementById('finder-form');
-            const resultPanel = document.getElementById('result-panel');
-            const resultHeading = document.getElementById('result-heading');
-            const resultContent = document.getElementById('result-content');
-            const copyBtn = document.getElementById('copy-btn');
+				if (!form || form.dataset.bound === "true") return;
+				form.dataset.bound = "true";
 
-            const fieldNames = {
-                health: '生命健康与生物医学',
-                ai: '人工智能与数据分析',
-                eng: '工程开发与嵌入式硬件',
-                env: '环境生态与社会观察'
-            };
+				function getSummary() {
+					const data = new FormData(form);
+					const field = String(data.get("field") || "ai");
+					const origin = originSelect ? originSelect.value : "life";
+					const cycle = cycleSelect ? cycleSelect.value : "3-6m";
+					const topic = topicInput ? topicInput.value.trim() || "待进一步明确" : "待进一步明确";
 
-            const originTips = {
-                life: '先把你观察到的场景写清楚：谁在什么情况下遇到什么麻烦，现有做法为什么不够好？',
-                paper: '先挑 3—5 篇近年的相关论文，列出它们的实验条件或局限，看看哪一块还没被充分验证。',
-                exp: '把异常现象或测试误差记录下来，先搞清楚它是偶然误差、数据偏差还是方法本身的限制。',
-                idea: '先别急着定技术路线，把模糊想法拆成“具体对象 + 具体问题 + 怎么验证”三句话。'
-            };
+					const heading = `方向：${fieldNames[field]}｜切口：${topic}`;
+					const lines = [
+						`出发点建议：${originTips[origin]}`,
+						`周期建议：${cycleTips[cycle]}`,
+						`下一步动作：去 Google Scholar 或 ISEF 数据库搜 3 个相关关键词，看看已有工作做到哪一步，再把你的问题收窄。`
+					];
+					return {
+						heading,
+						lines,
+						plain: `${heading}\n${lines.join("\n")}`
+					};
+				}
 
-            const cycleTips = {
-                '1-2m': '时间偏短，建议做一个范围小、逻辑完整的最小可验证闭环，重点把对比和结论讲清楚。',
-                '3-6m': '时间适中，建议尽早定下明确问题和对照组，留出充足时间做数据整理、修改与复盘。',
-                '6m+': '时间较充裕，适合做多轮迭代（V1 到 V2）、消融/对照实验和更细致的误差分析。'
-            };
+				form.addEventListener("submit", (e) => {
+					e.preventDefault();
+					if (!resultPanel || !resultHeading || !resultContent) return;
+					const s = getSummary();
+					resultHeading.textContent = s.heading;
+					resultContent.innerHTML = s.lines.map((line) => `<p>${line}</p>`).join("");
+					resultPanel.classList.remove("hidden");
+				});
 
-            function getSummary() {
-                const data = new FormData(form);
-                const field = String(data.get('field') || 'ai');
-                const origin = document.getElementById('q-origin').value;
-                const cycle = document.getElementById('q-cycle').value;
-                const topic = document.getElementById('q-topic').value.trim() || '待进一步明确';
+				if (copyBtn) {
+					copyBtn.addEventListener("click", async () => {
+						const s = getSummary();
+						try {
+							await navigator.clipboard.writeText(s.plain);
+							copyBtn.textContent = "已复制";
+							setTimeout(() => {
+								copyBtn.textContent = "复制结果";
+							}, 1500);
+						} catch {
+							copyBtn.textContent = "复制失败";
+						}
+					});
+				}
+			}
 
-                const heading = `方向：${fieldNames[field]}｜切口：${topic}`;
-                const lines = [
-                    `出发点建议：${originTips[origin]}`,
-                    `周期建议：${cycleTips[cycle]}`,
-                    `下一步动作：去 Google Scholar 或 ISEF 数据库搜 3 个相关关键词，看看已有工作做到哪一步，再把你的问题收窄。`
-                ];
-                return {
-                    heading,
-                    lines,
-                    plain: `${heading}\n${lines.join('\n')}`
-                };
-            }
-
-            form.addEventListener('submit', (e) => {
-                e.preventDefault();
-                const s = getSummary();
-                resultHeading.textContent = s.heading;
-                resultContent.innerHTML = s.lines.map(line => `<p>${line}</p>`).join('');
-                resultPanel.classList.remove('hidden');
-            });
-
-            copyBtn.addEventListener('click', async () => {
-                const s = getSummary();
-                try {
-                    await navigator.clipboard.writeText(s.plain);
-                    copyBtn.textContent = '已复制';
-                    setTimeout(() => { copyBtn.textContent = '复制结果'; }, 1500);
-                } catch {
-                    copyBtn.textContent = '复制失败';
-                }
-            });
-        });
-    </script>
-</body>
-</html>
+			initProblemFinder();
+			document.addEventListener("DOMContentLoaded", initProblemFinder);
+			document.addEventListener("astro:page-load", initProblemFinder);
+			if (window.swup && window.swup.hooks) {
+				window.swup.hooks.on("page:view", initProblemFinder);
+			}
+		})();
+	</script>
+</MainGridLayout>
